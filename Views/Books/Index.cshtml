@@ -1,0 +1,23 @@
+@model IEnumerable<OnlineBookstore.Web.Models.Book>
+@{
+    ViewData["Title"] = "Books";
+}
+<h2>Books</h2>
+<p><a href="/Books/Create">Add Book</a> | <a href="/Cart">View Cart</a></p>
+<table>
+  <tr><th>Title</th><th>Author</th><th>Price</th><th></th></tr>
+@foreach (var b in Model)
+{
+  <tr>
+    <td>@b.Title</td>
+    <td>@b.Author</td>
+    <td>@b.Price</td>
+    <td>
+        <a href="/books/@b.Id/@b.Title">Details</a>
+        <form method="post" action="/Books/AddToCart/@b.Id" style="display:inline">
+            <button type="submit">Add to Cart</button>
+        </form>
+    </td>
+  </tr>
+}
+</table>

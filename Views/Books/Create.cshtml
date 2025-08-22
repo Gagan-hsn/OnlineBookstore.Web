@@ -1,0 +1,11 @@
+@model OnlineBookstore.Web.Models.Book
+<h2>Create Book</h2>
+<form method="post">
+  <div>Title: <input asp-for="Title" /></div>
+  <div>Author: <input asp-for="Author" /></div>
+  <div>ISBN: <input asp-for="ISBN" /></div>
+  <div>Price: <input asp-for="Price" /></div>
+  <button type="submit">Save</button>
+</form>
+<div asp-validation-summary="All"></div>
+<p><a href="/Books">Back</a></p>

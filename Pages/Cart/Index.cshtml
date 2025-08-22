@@ -1,0 +1,35 @@
+@page
+@model OnlineBookstore.Web.Pages.Cart.IndexModel
+@{
+    ViewData["Title"] = "Cart";
+}
+<h2>Cart (@Model.Items.Count)</h2>
+
+@if (@Model.Items.Count == 0)
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    <table>
+        <tr><th>Title</th><th>Author</th><th>Price</th><th></th></tr>
+        @foreach (var b in Model.Items)
+        {
+            <tr>
+                <td>@b.Title</td>
+                <td>@b.Author</td>
+                <td>@b.Price</td>
+                <td>
+                    <form method="post" asp-page-handler="Remove">
+                        <input type="hidden" name="id" value="@b.Id" />
+                        <button type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </table>
+    <form method="post" asp-page-handler="Clear">
+        <button type="submit">Clear Cart</button>
+    </form>
+}
+<p><a href="/Books">Back to Books</a></p>
